@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="pers.ketikai.minecraft.spigot.betteradyeshach.mapper.BetterAdyeshachTitleMapper">
+
+    <parameterMap id="BaseParameter" type="pers.ketikai.minecraft.spigot.betteradyeshach.data.BetterAdyeshachTitle">
+            <parameter property="playerId" typeHandler="pers.ketikai.minecraft.spigot.betteradyeshach.mybatis.type.UUIDTypeHandler" />
+            <parameter property="entityId" typeHandler="pers.ketikai.minecraft.spigot.betteradyeshach.mybatis.type.UUIDTypeHandler" />
+            <parameter property="content" />
+            <parameter property="createdAt" />
+            <parameter property="updatedAt" />
+    </parameterMap>
+
+    <resultMap id="BaseResult" type="pers.ketikai.minecraft.spigot.betteradyeshach.data.BetterAdyeshachTitle">
+            <id property="playerId" column="player_id" typeHandler="pers.ketikai.minecraft.spigot.betteradyeshach.mybatis.type.UUIDTypeHandler" />
+            <id property="entityId" column="entity_id" typeHandler="pers.ketikai.minecraft.spigot.betteradyeshach.mybatis.type.UUIDTypeHandler" />
+            <result property="content" column="content" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="BaseColumns">
+        <trim>
+            player_id,
+            entity_id,
+            content,
+            created_at,
+            updated_at
+        </trim>
+    </sql>
+
+    <update id="createTable">
+        create table if not exists better_adyeshach_title
+        (
+            player_id  binary(16) not null,
+            entity_id  binary(16) not null,
+            content    varchar(1024),
+            created_at timestamp  not null default current_timestamp,
+            updated_at timestamp  not null default current_timestamp on update current_timestamp,
+            primary key
+                (
+                 player_id,
+                 entity_id
+                    ),
+            index idx_player_id
+                (
+                 player_id
+                    ),
+            index idx_entity_id
+                (
+                 entity_id
+                    )
+        ) engine = InnoDB
+          charset utf8mb4
+    </update>
+
+    <update id="update" parameterMap="BaseParameter">
+        insert into better_adyeshach_title (player_id, entity_id, content)
+        values (#{playerId}, #{entityId}, #{content})
+        on duplicate key update
+        content = #{content}
+    </update>
+
+    <delete id="delete" parameterMap="BaseParameter">
+        delete from better_adyeshach_title where player_id = #{playerId} and entity_id = #{entityId}
+    </delete>
+
+    <select id="select" parameterMap="BaseParameter" resultMap="BaseResult">
+        select
+        <include refid="BaseColumns"/>
+        from better_adyeshach_title where player_id = #{playerId} and entity_id = #{entityId}
+    </select>
+</mapper>

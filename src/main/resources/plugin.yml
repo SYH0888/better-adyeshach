@@ -1,0 +1,14 @@
+# noinspection YAMLSchemaValidation
+name: better-adyeshach
+version: '${version}'
+main: pers.ketikai.minecraft.spigot.betteradyeshach.BetterAdyeshach
+load: STARTUP
+authors:
+- ketikai
+depend:
+- minecraft-next
+- Adyeshach
+commands:
+  better-adyeshach:
+    aliases:
+    - b-ady
